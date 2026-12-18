@@ -115,6 +115,12 @@ class TagCase(unittest.TestCase):
         self.assertEqual(extract_tags('#Standup notes, see #standup'),
                          ['standup'])
 
+    def test_extract_tags_ignores_punctuation(self):
+        self.assertEqual(
+            extract_tags('Kopi machine is fixed! #office! #kopi.'),
+            ['office', 'kopi']
+        )
+
     def test_no_tags(self):
         self.assertEqual(extract_tags('No tags here'), [])
 

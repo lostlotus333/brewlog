@@ -3,7 +3,7 @@ import sqlalchemy as sa
 from app import db
 from app.models import Tag
 
-TAG_PATTERN = re.compile(r'#(\S+)')
+TAG_PATTERN = re.compile(r'#(\w+)')
 
 
 def extract_tags(text):
